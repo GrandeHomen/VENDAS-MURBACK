@@ -26,12 +26,7 @@
             --sombra: 0 20px 40px rgba(0,0,0,0.8);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', 'Segoe UI', sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', sans-serif; }
 
         body {
             background-color: var(--preto);
@@ -47,10 +42,7 @@
             animation: fadeIn 0.6s ease;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         .container {
             width: 100%;
@@ -66,29 +58,18 @@
         .container::before {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
             background: conic-gradient(from 0deg, transparent, rgba(217,4,41,0.04), transparent, rgba(217,4,41,0.04), transparent);
             animation: girar 20s linear infinite;
             pointer-events: none;
         }
 
-        @keyframes girar {
-            100% { transform: rotate(360deg); }
-        }
+        @keyframes girar { 100% { transform: rotate(360deg); } }
 
-        .container > * {
-            position: relative;
-            z-index: 1;
-        }
+        .container > * { position: relative; z-index: 1; }
 
-        /* ====== CABEÇALHO ====== */
-        .cabecalho {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+        .cabecalho { text-align: center; margin-bottom: 30px; }
 
         .logo {
             font-family: 'Rajdhani', sans-serif;
@@ -103,10 +84,7 @@
             border-bottom: 3px solid var(--vermelho);
         }
 
-        .logo span {
-            color: var(--branco);
-            text-shadow: none;
-        }
+        .logo span { color: var(--branco); text-shadow: none; }
 
         .subtitulo {
             margin-top: 10px;
@@ -117,19 +95,9 @@
             font-weight: 500;
         }
 
-        /* ====== CAMPOS ====== */
-        .vendedor-info {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
+        .vendedor-info { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
 
-        .campo {
-            flex: 1;
-            min-width: 200px;
-            position: relative;
-        }
+        .campo { flex: 1; min-width: 200px; position: relative; }
 
         .campo input {
             width: 100%;
@@ -153,11 +121,9 @@
 
         .campo .icone {
             position: absolute;
-            left: 15px;
-            top: 50%;
+            left: 15px; top: 50%;
             transform: translateY(-50%);
-            width: 18px;
-            height: 18px;
+            width: 18px; height: 18px;
             color: var(--cinza-claro);
             pointer-events: none;
             transition: color 0.25s ease;
@@ -165,11 +131,7 @@
 
         .campo:focus-within .icone { color: var(--vermelho); }
 
-        /* ====== BUSCA ====== */
-        .busca-container {
-            position: relative;
-            margin-bottom: 25px;
-        }
+        .busca-container { position: relative; margin-bottom: 25px; }
 
         .busca-container input {
             width: 100%;
@@ -192,18 +154,15 @@
 
         .busca-container .icone-busca {
             position: absolute;
-            left: 15px;
-            top: 50%;
+            left: 15px; top: 50%;
             transform: translateY(-50%);
-            width: 18px;
-            height: 18px;
+            width: 18px; height: 18px;
             color: var(--cinza-claro);
             pointer-events: none;
         }
 
         .busca-container:focus-within .icone-busca { color: var(--vermelho); }
 
-        /* ====== GRID ====== */
         .grid-armas {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -223,10 +182,19 @@
             animation: cardIn 0.4s ease backwards;
         }
 
-        @keyframes cardIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
+        .card-arma.sem-preco {
+            opacity: 0.7;
+            border-style: dashed;
         }
+
+        .card-arma.sem-preco:hover {
+            transform: none;
+            border-color: var(--cinza-borda);
+            background: #111;
+            box-shadow: none;
+        }
+
+        @keyframes cardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
         .card-arma:hover {
             border-color: var(--vermelho);
@@ -235,15 +203,10 @@
             transform: translateY(-3px);
         }
 
-        .arma-topo {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+        .arma-topo { display: flex; align-items: center; gap: 14px; }
 
         .arma-icone {
-            width: 60px;
-            height: 60px;
+            width: 60px; height: 60px;
             background: #1c1c1c;
             border-radius: 10px;
             display: flex;
@@ -263,14 +226,10 @@
             animation: shimmer 1.5s infinite;
         }
 
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
         .arma-icone img {
-            width: 100%;
-            height: 100%;
+            width: 100%; height: 100%;
             object-fit: contain;
             opacity: 0;
             transition: opacity 0.3s ease;
@@ -296,17 +255,12 @@
 
         .arma-precos .preco-normal { color: var(--dourado); font-weight: 600; }
         .arma-precos .preco-parceria { color: var(--ciano); font-weight: 600; }
+        .arma-precos .preco-custo { color: var(--vermelho); font-weight: 600; }
+        .arma-precos .sem-valor { color: #777; font-style: italic; font-weight: 500; }
 
-        /* ====== CONTROLES ====== */
-        .arma-controles {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .arma-controles { display: flex; align-items: center; gap: 8px; }
 
-        .controle-qtd {
-            flex: 0 0 70px;
-        }
+        .controle-qtd { flex: 0 0 70px; }
 
         .controle-qtd input {
             width: 100%;
@@ -323,19 +277,11 @@
         }
 
         .controle-qtd input::-webkit-outer-spin-button,
-        .controle-qtd input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
+        .controle-qtd input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-        .controle-qtd input:focus {
-            border-color: var(--vermelho);
-            outline: none;
-        }
+        .controle-qtd input:focus { border-color: var(--vermelho); outline: none; }
 
-        .controle-tipo {
-            flex: 1;
-        }
+        .controle-tipo { flex: 1; }
 
         .controle-tipo select {
             width: 100%;
@@ -349,10 +295,7 @@
             transition: border 0.25s ease;
         }
 
-        .controle-tipo select:focus {
-            border-color: var(--vermelho);
-            outline: none;
-        }
+        .controle-tipo select:focus { border-color: var(--vermelho); outline: none; }
 
         .btn-add {
             padding: 9px 14px;
@@ -373,22 +316,23 @@
             white-space: nowrap;
         }
 
-        .btn-add:hover {
+        .btn-add:hover:not(:disabled) {
             background: linear-gradient(135deg, var(--vermelho-hover), var(--vermelho));
             box-shadow: 0 4px 12px rgba(217,4,41,0.5);
             transform: translateY(-1px);
         }
 
-        .btn-add:active {
-            transform: translateY(0);
+        .btn-add:active:not(:disabled) { transform: translateY(0); }
+
+        .btn-add svg { width: 14px; height: 14px; }
+
+        .btn-add:disabled {
+            background: #2a2a2a;
+            color: #555;
+            cursor: not-allowed;
+            box-shadow: none;
         }
 
-        .btn-add svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        /* ====== CARRINHO ====== */
         .carrinho {
             background: #0f0f0f;
             border: 1px solid var(--cinza-borda);
@@ -434,19 +378,9 @@
             padding-right: 4px;
         }
 
-        .carrinho-lista::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .carrinho-lista::-webkit-scrollbar-track {
-            background: #111;
-            border-radius: 3px;
-        }
-
-        .carrinho-lista::-webkit-scrollbar-thumb {
-            background: var(--vermelho-escuro);
-            border-radius: 3px;
-        }
+        .carrinho-lista::-webkit-scrollbar { width: 6px; }
+        .carrinho-lista::-webkit-scrollbar-track { background: #111; border-radius: 3px; }
+        .carrinho-lista::-webkit-scrollbar-thumb { background: var(--vermelho-escuro); border-radius: 3px; }
 
         .item-carrinho {
             display: flex;
@@ -460,14 +394,9 @@
             animation: itemIn 0.3s ease;
         }
 
-        @keyframes itemIn {
-            from { opacity: 0; transform: translateX(-10px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
+        @keyframes itemIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
 
-        .item-carrinho:hover {
-            border-color: var(--cinza-borda);
-        }
+        .item-carrinho:hover { border-color: var(--cinza-borda); }
 
         .item-info {
             flex: 1;
@@ -525,8 +454,7 @@
             background: transparent;
             border: 1px solid #442;
             color: #ff6666;
-            width: 32px;
-            height: 32px;
+            width: 32px; height: 32px;
             border-radius: 6px;
             cursor: pointer;
             display: flex;
@@ -543,12 +471,8 @@
             transform: scale(1.05);
         }
 
-        .btn-remover svg {
-            width: 14px;
-            height: 14px;
-        }
+        .btn-remover svg { width: 14px; height: 14px; }
 
-        /* ====== RESUMO ====== */
         .resumo {
             background: #0f0f0f;
             border: 1px solid var(--cinza-borda);
@@ -560,16 +484,9 @@
             gap: 12px;
         }
 
-        .resumo.ativo {
-            display: grid;
-            animation: cardIn 0.3s ease;
-        }
+        .resumo.ativo { display: grid; animation: cardIn 0.3s ease; }
 
-        .resumo-item {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        .resumo-item { display: flex; flex-direction: column; gap: 4px; }
 
         .resumo-item .rotulo {
             font-size: 11px;
@@ -587,15 +504,12 @@
         }
 
         .resumo-item .valor.total { color: var(--dourado); }
+        .resumo-item .valor.custo { color: var(--vermelho); }
+        .resumo-item .valor.lucro { color: var(--ciano); }
         .resumo-item .valor.faccao { color: var(--vermelho); }
         .resumo-item .valor.vendedor { color: var(--verde); }
 
-        /* ====== BOTÕES ====== */
-        .acoes {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        .acoes { display: flex; gap: 12px; flex-wrap: wrap; }
 
         .botao-primario,
         .botao-secundario {
@@ -632,10 +546,7 @@
             transform: translateY(-2px);
         }
 
-        .botao-primario:active {
-            transform: translateY(1px);
-            box-shadow: 0 4px 12px rgba(217,4,41,0.3);
-        }
+        .botao-primario:active { transform: translateY(1px); box-shadow: 0 4px 12px rgba(217,4,41,0.3); }
 
         .botao-secundario {
             background: transparent;
@@ -649,11 +560,9 @@
             background: rgba(217,4,41,0.08);
         }
 
-        /* ====== TOAST ====== */
         .toast {
             position: fixed;
-            bottom: 30px;
-            left: 50%;
+            bottom: 30px; left: 50%;
             transform: translate(-50%, 150%);
             background: #1a1a1a;
             color: var(--branco);
@@ -681,7 +590,6 @@
             font-size: 15px;
         }
 
-        /* ====== RESPONSIVO ====== */
         @media (max-width: 700px) {
             .container { padding: 22px; border-radius: 16px; }
             .logo { font-size: 2rem; letter-spacing: 4px; }
@@ -692,9 +600,7 @@
             .item-subtotal { margin-left: 0; width: 100%; text-align: right; }
         }
 
-        @media (max-width: 400px) {
-            .resumo { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 400px) { .resumo { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -731,7 +637,6 @@
 
         <section class="grid-armas" id="armasContainer" aria-live="polite"></section>
 
-        <!-- CARRINHO -->
         <section class="carrinho" id="carrinho" aria-live="polite">
             <div class="carrinho-titulo">
                 🛒 Itens Adicionados
@@ -740,7 +645,6 @@
             <div class="carrinho-lista" id="carrinhoLista"></div>
         </section>
 
-        <!-- RESUMO -->
         <section class="resumo" id="resumo" aria-live="polite"></section>
 
         <div class="acoes">
@@ -768,20 +672,88 @@
            VENDAS ANTARES - PAINEL DE VENDAS
            ============================================================ */
 
-        /* ====== TABELA DE ARMAS ====== */
+        /* ====== TABELA DE ARMAS ======
+           - precoNormal / precoParceria: null = sem preço definido (não pode ser vendida)
+           - custoDinheiro: gasto em R$ para fabricar
+           - custoFarm: quantidade de farm necessária
+        ================================ */
         const armas = [
-            { nome: "Glock",        precoNormal: 380000,  precoParceria: 280000,  imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306533933809775/glock18-7e6eff10.webp?ex=6aa2f101&is=6aa19f81&hm=9f0942f63a29459db0c5d197f14ba21265255dee05be3e6e8ea343308debc562&" },
-            { nome: "Tec-9",        precoNormal: 450000,  precoParceria: 350000,  imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306534386798762/tec-9-059acaeb.webp?ex=6aa2f101&is=6aa19f81&hm=2329576c6a226e3a6c166399973bb205e58ba84cb5e043a887a541939a984daa&" },
-            { nome: "Five Seven",   precoNormal: 450000,  precoParceria: 350000,  imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547305013360074803/fn-five-seven-330c92dd.webp?ex=6aa2ef96&is=6aa19e16&hm=faee51c8998e8aeaecea626665d27e2bb0e80afe384dd419d5bf7d6c3fb94056&" },
-            { nome: "MP5",          precoNormal: 600000,  precoParceria: 500000,  imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306534722216087/hk-mp5-cca12975.webp?ex=6aa2f101&is=6aa19f81&hm=5afdc9d184b79f593fec0640adf124683d371b86efcde45b866268a9a663a772&" },
-            { nome: "AK MK2",       precoNormal: 750000,  precoParceria: 650000,  imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306535091445841/ak47-18d0f9a0.webp?ex=6aa2f101&is=6aa19f81&hm=8136e368f236ceb67748d75852a0f511863d552aea4ba441e9e6ef4061e65c43&" },
-            { nome: "MTAR",         precoNormal: 780000,  precoParceria: 720000,  imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306532339978281/mk18-assault-rifle-85686ef0.webp?ex=6aa2f100&is=6aa19f80&hm=9cf3d65bcf956ecf4056b0cac5ef19013a8935e8c48bf4358832b883c84d617b&" },
-            { nome: "Carabina MK2", precoNormal: 980000,  precoParceria: 900000,  imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306533170184314/gta5-carbine-rifle-mk2-02495b91.webp?ex=6aa2f101&is=6aa19f81&hm=306a0ed4e4e9293569fc4cdbed7ca2e29160997ef3cdb19d57bd6132ef686fe1&" },
-            { nome: "G-36",         precoNormal: 1100000, precoParceria: 1000000, imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306533564579840/g36c-ar-939a1241.webp?ex=6aa2f101&is=6aa19f81&hm=746089e8754c9943a136b6aa327aef680329fac9bc05fbac99bf4e27cab294aa&" }
+            {
+                nome: "Glock",
+                precoNormal: 380000,
+                precoParceria: 280000,
+                custoDinheiro: 0,
+                custoFarm: 150,
+                imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306533933809775/glock18-7e6eff10.webp?ex=6aa83701&is=6aa6e581&hm=e858ea07945286bb46c447746a975233daa62aa953b40a12042fd5755fad9612&"
+            },
+            {
+                nome: "Five",
+                precoNormal: 450000,
+                precoParceria: 350000,
+                custoDinheiro: 50000,
+                custoFarm: 230,
+                imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547305013360074803/fn-five-seven-330c92dd.webp?ex=6aa83596&is=6aa6e416&hm=139957625b3ea1f4910b817f909bcc943db5dee6fc13d8671790d2bea218599c&"
+            },
+            {
+                nome: "Tec-9",
+                precoNormal: 450000,
+                precoParceria: 350000,
+                custoDinheiro: 0,
+                custoFarm: 250,
+                imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306534386798762/tec-9-059acaeb.webp?ex=6aa83701&is=6aa6e581&hm=f62c22f3ad19a6d1cb85bb295bb4dacec3e01d6852d17235fb894ad46acc5857&"
+            },
+            {
+                nome: "Uzi",
+                precoNormal: 600000,
+                precoParceria: 500000,
+                custoDinheiro: 0,
+                custoFarm: 260,
+                imagem: "https://cdn.discordapp.com/attachments/816479060779466762/1548771391573332120/vector-smg-03b6b5d6.png?ex=6aa84542&is=6aa6f3c2&hm=c23c9f62ab901179d10bd8563b9df873c576f9ece11c3ba41fbec5478462fc8a&"
+            },
+            {
+                nome: "MTAR",
+                precoNormal: 780000,
+                precoParceria: 720000,
+                custoDinheiro: 100000,
+                custoFarm: 300,
+                imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306532339978281/mk18-assault-rifle-85686ef0.webp?ex=6aa83700&is=6aa6e580&hm=3a866c6e61b36c6f2dea3a1a1e568fa1f73299bf9a356420552e8c37b282bb78&"
+            },
+            {
+                nome: "AK MK2",
+                precoNormal: 750000,
+                precoParceria: 650000,
+                custoDinheiro: 100000,
+                custoFarm: 400,
+                imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306535091445841/ak47-18d0f9a0.webp?ex=6aa83701&is=6aa6e581&hm=62478cecac2dd6f7e279406e97dfe4934359f566ef0c9a9974c9e05ac999b632&"
+            },
+            {
+                nome: "M4A1",
+                precoNormal: null,
+                precoParceria: null,
+                custoDinheiro: 200000,
+                custoFarm: 530,
+                imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306533170184314/gta5-carbine-rifle-mk2-02495b91.webp?ex=6aa83701&is=6aa6e581&hm=b11ef13f56b7d0f7e5eb1f15d8d07f39178292357c7fb2b00928476692f195ca&"
+            },
+            {
+                nome: "G-36",
+                precoNormal: 1100000,
+                precoParceria: 1000000,
+                custoDinheiro: 250000,
+                custoFarm: 580,
+                imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1547306533564579840/g36c-ar-939a1241.webp?ex=6aa83701&is=6aa6e581&hm=79e0326925225a9e0c195c7a2a0516fc8afeaaa1298315d4c640b6d7aa2c657b&"
+            },
+            {
+                nome: "Parafal",
+                precoNormal: null,
+                precoParceria: null,
+                custoDinheiro: 350000,
+                custoFarm: 600,
+                imagem: "https://cdn.discordapp.com/attachments/701058856725512193/1548762555600740362/full-size-carbine-rifle-mk2-42335469.webp?ex=6aa83d07&is=6aa6eb87&hm=6cd16483b3f600dcb49758e47071e956844136daa0854e8e5f057a24e2ecbfa7&"
+            }
         ];
 
         /* ====== ESTADO ====== */
-        let carrinho = []; // { nome, quantidade, tipo, precoUnitario, subtotal }
+        let carrinho = [];
 
         /* ====== CONSTANTES ====== */
         const HISTORICO_KEY = 'antares_historico';
@@ -789,6 +761,7 @@
 
         /* ====== UTILITÁRIOS ====== */
         function formatarPreco(valor) {
+            if (valor === null || valor === undefined) return '—';
             return 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
         }
 
@@ -826,7 +799,7 @@
             });
         }
 
-        /* ====== RENDERIZAÇÃO DE ARMAS ====== */
+        /* ====== RENDERIZAÇÃO ====== */
         function renderizarArmas(filtro = '') {
             const container = document.getElementById('armasContainer');
             const termo = filtro.toLowerCase().trim();
@@ -843,10 +816,24 @@
 
             lista.forEach((arma) => {
                 const index = armas.indexOf(arma);
+                const semPreco = arma.precoNormal === null && arma.precoParceria === null;
                 const card = document.createElement('div');
-                card.className = 'card-arma';
+                card.className = 'card-arma' + (semPreco ? ' sem-preco' : '');
                 card.dataset.index = index;
                 card.style.animationDelay = `${index * 40}ms`;
+
+                const partesCusto = [];
+                if (arma.custoFarm > 0) partesCusto.push(`${arma.custoFarm} farm`);
+                if (arma.custoDinheiro > 0) partesCusto.push(formatarPreco(arma.custoDinheiro));
+                const custoTexto = partesCusto.length > 0 ? partesCusto.join(' + ') : '—';
+
+                const normalTexto = arma.precoNormal !== null
+                    ? `<span class="preco-normal">Normal: ${formatarPreco(arma.precoNormal)}</span>`
+                    : `<span class="sem-valor">Normal: — (sem preço)</span>`;
+
+                const parceriaTexto = arma.precoParceria !== null
+                    ? `<span class="preco-parceria">Parceria: ${formatarPreco(arma.precoParceria)}</span>`
+                    : `<span class="sem-valor">Parceria: — (sem preço)</span>`;
 
                 card.innerHTML = `
                     <div class="arma-topo">
@@ -856,27 +843,28 @@
                         <div>
                             <div class="arma-nome">${escapeHTML(arma.nome)}</div>
                             <div class="arma-precos">
-                                <span class="preco-normal">Normal: ${formatarPreco(arma.precoNormal)}</span><br>
-                                <span class="preco-parceria">Parceria: ${formatarPreco(arma.precoParceria)}</span>
+                                ${normalTexto}<br>
+                                ${parceriaTexto}<br>
+                                <span class="preco-custo">Custo: -${custoTexto}</span>
                             </div>
                         </div>
                     </div>
                     <div class="arma-controles">
                         <div class="controle-qtd">
-                            <input type="number" id="qtd_${index}" min="1" max="999" value="1" placeholder="Qtd">
+                            <input type="number" id="qtd_${index}" min="1" max="999" value="1" placeholder="Qtd" ${semPreco ? 'disabled' : ''}>
                         </div>
                         <div class="controle-tipo">
-                            <select id="tipo_${index}">
+                            <select id="tipo_${index}" ${semPreco ? 'disabled' : ''}>
                                 <option value="normal">Normal</option>
                                 <option value="parceria">Parceria</option>
                             </select>
                         </div>
-                        <button class="btn-add" onclick="adicionarAoCarrinho(${index})" title="Adicionar item">
+                        <button class="btn-add" onclick="adicionarAoCarrinho(${index})" title="${semPreco ? 'Arma sem preço definido' : 'Adicionar item'}" ${semPreco ? 'disabled' : ''}>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="12" y1="5" x2="12" y2="19"/>
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                             </svg>
-                            Add
+                            ${semPreco ? 'S/ preço' : 'Add'}
                         </button>
                     </div>
                 `;
@@ -895,27 +883,34 @@
                     img.classList.add('carregada');
                 });
 
-                const input = card.querySelector('input[type="number"]');
-                input.addEventListener('input', () => {
-                    let v = parseInt(input.value) || 0;
-                    if (v < 1) v = 1;
-                    if (v > 999) v = 999;
-                    input.value = v;
-                });
+                if (!semPreco) {
+                    const input = card.querySelector('input[type="number"]');
+                    input.addEventListener('input', () => {
+                        let v = parseInt(input.value) || 0;
+                        if (v < 1) v = 1;
+                        if (v > 999) v = 999;
+                        input.value = v;
+                    });
 
-                // Enter no campo de quantidade = adicionar
-                input.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        adicionarAoCarrinho(index);
-                    }
-                });
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            adicionarAoCarrinho(index);
+                        }
+                    });
+                }
             });
         }
 
-        /* ====== ADICIONAR AO CARRINHO ====== */
+        /* ====== CARRINHO ====== */
         function adicionarAoCarrinho(index) {
             const arma = armas[index];
+
+            if (arma.precoNormal === null && arma.precoParceria === null) {
+                mostrarToast(`${arma.nome} está sem preço definido.`, 'aviso');
+                return;
+            }
+
             const input = document.getElementById(`qtd_${index}`);
             const select = document.getElementById(`tipo_${index}`);
 
@@ -928,17 +923,26 @@
 
             const tipo = select.value;
             const precoUnitario = tipo === 'normal' ? arma.precoNormal : arma.precoParceria;
+
+            if (precoUnitario === null) {
+                mostrarToast(`${arma.nome} não tem preço ${tipo} definido.`, 'aviso');
+                return;
+            }
+
             const subtotal = precoUnitario * qtd;
+            const custoTotal = arma.custoDinheiro * qtd;
 
             carrinho.push({
                 nome: arma.nome,
                 quantidade: qtd,
                 tipo: tipo,
                 precoUnitario: precoUnitario,
-                subtotal: subtotal
+                subtotal: subtotal,
+                custoUnitario: arma.custoDinheiro,
+                custoFarm: arma.custoFarm,
+                custoTotal: custoTotal
             });
 
-            // Resetar quantidade para 1
             input.value = 1;
 
             renderizarCarrinho();
@@ -947,7 +951,6 @@
             mostrarToast(`${arma.nome} (${tipo}) x${qtd} adicionado!`, 'sucesso');
         }
 
-        /* ====== RENDERIZAR CARRINHO ====== */
         function renderizarCarrinho() {
             const carrinhoEl = document.getElementById('carrinho');
             const listaEl = document.getElementById('carrinhoLista');
@@ -985,7 +988,6 @@
             });
         }
 
-        /* ====== REMOVER DO CARRINHO ====== */
         function removerDoCarrinho(index) {
             const item = carrinho[index];
             carrinho.splice(index, 1);
@@ -994,15 +996,19 @@
             mostrarToast(`${item.nome} removido.`, 'aviso');
         }
 
-        /* ====== RESUMO EM TEMPO REAL ====== */
+        /* ====== RESUMO ====== */
         function atualizarResumo() {
             const resumo = document.getElementById('resumo');
             let totalGeral = 0;
+            let totalCusto = 0;
             let totalItens = 0;
+            let totalFarm = 0;
 
             carrinho.forEach(item => {
                 totalGeral += item.subtotal;
+                totalCusto += item.custoTotal;
                 totalItens += item.quantidade;
+                totalFarm += (item.custoFarm || 0) * item.quantidade;
             });
 
             if (carrinho.length === 0) {
@@ -1011,8 +1017,9 @@
                 return;
             }
 
-            const valorFac = totalGeral * 0.7;
-            const valorVendedor = totalGeral * 0.3;
+            const lucroLiquido = totalGeral - totalCusto;
+            const valorFac = lucroLiquido * 0.7;
+            const valorVendedor = lucroLiquido * 0.3;
 
             resumo.innerHTML = `
                 <div class="resumo-item">
@@ -1020,8 +1027,16 @@
                     <span class="valor">${totalItens}</span>
                 </div>
                 <div class="resumo-item">
-                    <span class="rotulo">Total</span>
+                    <span class="rotulo">Total Bruto</span>
                     <span class="valor total">${formatarPreco(totalGeral)}</span>
+                </div>
+                <div class="resumo-item">
+                    <span class="rotulo">Custo Fabricação</span>
+                    <span class="valor custo">-${formatarPreco(totalCusto)}</span>
+                </div>
+                <div class="resumo-item">
+                    <span class="rotulo">Lucro Líquido</span>
+                    <span class="valor lucro">${formatarPreco(lucroLiquido)}</span>
                 </div>
                 <div class="resumo-item">
                     <span class="rotulo">Facção (70%)</span>
@@ -1030,6 +1045,10 @@
                 <div class="resumo-item">
                     <span class="rotulo">Vendedor (30%)</span>
                     <span class="valor vendedor">${formatarPreco(valorVendedor)}</span>
+                </div>
+                <div class="resumo-item">
+                    <span class="rotulo">Farm Necessário</span>
+                    <span class="valor">${totalFarm}</span>
                 </div>
             `;
             resumo.classList.add('ativo');
@@ -1056,22 +1075,25 @@
             }
 
             const totalGeral = carrinho.reduce((s, i) => s + i.subtotal, 0);
-            const valorFac = totalGeral * 0.7;
-            const valorVendedor = totalGeral * 0.3;
+            const totalCusto = carrinho.reduce((s, i) => s + i.custoTotal, 0);
+            const totalFarm = carrinho.reduce((s, i) => s + (i.custoFarm || 0) * i.quantidade, 0);
+            const lucroLiquido = totalGeral - totalCusto;
+            const valorFac = lucroLiquido * 0.7;
+            const valorVendedor = lucroLiquido * 0.3;
 
-            const texto = montarTextoDiscord(nome, id, carrinho, totalGeral, valorFac, valorVendedor);
+            const texto = montarTextoDiscord(nome, id, carrinho, totalGeral, totalCusto, totalFarm, lucroLiquido, valorFac, valorVendedor);
 
             try {
                 await copiarTexto(texto);
                 mostrarToast('Resumo copiado! Cole no Discord.', 'sucesso');
-                salvarNoHistorico({ nome, id, itens: [...carrinho], totalGeral, data: new Date().toISOString() });
+                salvarNoHistorico({ nome, id, itens: [...carrinho], totalGeral, totalCusto, lucroLiquido, data: new Date().toISOString() });
             } catch (err) {
                 console.error(err);
                 mostrarToast('Erro ao copiar.', 'erro');
             }
         }
 
-        function montarTextoDiscord(nome, id, itens, totalGeral, valorFac, valorVendedor) {
+        function montarTextoDiscord(nome, id, itens, totalGeral, totalCusto, totalFarm, lucroLiquido, valorFac, valorVendedor) {
             let texto = `📦 **VENDA REALIZADA** 📦\n`;
             texto += `👤 Vendedor: \`${nome}\` | 🆔 ID: \`${id}\`\n`;
             texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
@@ -1079,8 +1101,11 @@
                 texto += `🔫 **${item.nome}** × ${item.quantidade} _(${item.tipo})_ → ${formatarPreco(item.subtotal)}\n`;
             });
             texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
-            texto += `💵 **Total: ${formatarPreco(totalGeral)}**\n`;
-            texto += `📊 **Divisão 70/30**\n`;
+            texto += `💵 **Total Bruto: ${formatarPreco(totalGeral)}**\n`;
+            texto += `🔧 Custo Fabricação: -${formatarPreco(totalCusto)}\n`;
+            if (totalFarm > 0) texto += `📦 Farm Necessário: ${totalFarm}\n`;
+            texto += `💰 **Lucro Líquido: ${formatarPreco(lucroLiquido)}**\n`;
+            texto += `📊 **Divisão 70/30 (sobre o lucro)**\n`;
             texto += `🏛️ Facção (70%): ${formatarPreco(valorFac)}\n`;
             texto += `👤 Vendedor (30%): ${formatarPreco(valorVendedor)}\n`;
             texto += `✅ _Venda finalizada!_`;
@@ -1145,4 +1170,4 @@
         });
     </script>
 </body>
-    </html>
+</html>
