@@ -905,7 +905,7 @@
                     </div>
                     <div class="arma-controles">
                         <div class="controle-qtd">
-                            <input type="number" id="qtd_${index}" min="1" max="999" value="1" placeholder="Qtd" ${semPreco ? 'disabled' : ''}>
+                            <input type="number" id="qtd_${index}" min="1" value="1" placeholder="Qtd" ${semPreco ? 'disabled' : ''}>
                         </div>
                         <div class="controle-tipo">
                             <select id="tipo_${index}" ${semPreco ? 'disabled' : ''}>
@@ -929,7 +929,6 @@
                     input.addEventListener('input', () => {
                         let v = parseInt(input.value) || 0;
                         if (v < 1) v = 1;
-                        if (v > 999) v = 999;
                         input.value = v;
                     });
 
