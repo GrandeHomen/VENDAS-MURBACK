@@ -274,6 +274,8 @@
 
         .arma-precos .preco-normal { color: var(--dourado); font-weight: 600; }
         .arma-precos .preco-parceria { color: var(--ciano); font-weight: 600; }
+        .arma-precos .preco-gerente { color: #ff9f43; font-weight: 600; }
+        .arma-precos .preco-sublider { color: #ff6bd6; font-weight: 600; }
         .arma-precos .preco-membro { color: var(--verde); font-weight: 600; }
         .emoji-icone { font-size: 30px; line-height: 1; }
         .arma-precos .preco-custo { color: #ff4d6d; font-weight: 600; }
@@ -461,6 +463,18 @@
             background: rgba(0, 230, 118, 0.15);
             color: var(--verde);
             border: 1px solid rgba(0, 230, 118, 0.3);
+        }
+
+        .item-badge.gerente {
+            background: rgba(255, 159, 67, 0.15);
+            color: #ff9f43;
+            border: 1px solid rgba(255, 159, 67, 0.3);
+        }
+
+        .item-badge.sublider {
+            background: rgba(255, 107, 214, 0.15);
+            color: #ff6bd6;
+            border: 1px solid rgba(255, 107, 214, 0.3);
         }
 
         .item-qtd {
@@ -704,13 +718,13 @@
            - custoDinheiro: custo de fabricação em R$ (só a Heroína tem; ajuste o valor abaixo)
         ================================ */
         const armas = [
-            { nome: "Heroína",       icone: "💉", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, custoDinheiro: 0 /* <- COLOQUE AQUI O CUSTO DE FABRICAÇÃO DA HEROÍNA */ },
-            { nome: "Cocaína",       icone: "❄️", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, custoDinheiro: 0 },
-            { nome: "Maconha",       icone: "🌿", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, custoDinheiro: 0 },
-            { nome: "Metanfetamina", icone: "🧪", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, custoDinheiro: 0 },
-            { nome: "Balinha",       icone: "💊", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, custoDinheiro: 0 },
-            { nome: "Cogumelo",      icone: "🍄", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, custoDinheiro: 0 },
-            { nome: "Lança Perfume", icone: "🧴", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, custoDinheiro: 0 }
+            { nome: "Heroína",       icone: "💉", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 /* <- COLOQUE AQUI O CUSTO DE FABRICAÇÃO DA HEROÍNA */ },
+            { nome: "Cocaína",       icone: "❄️", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
+            { nome: "Maconha",       icone: "🌿", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
+            { nome: "Metanfetamina", icone: "🧪", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
+            { nome: "Balinha",       icone: "💊", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
+            { nome: "Cogumelo",      icone: "🍄", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
+            { nome: "Lança Perfume", icone: "🧴", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 }
         ];
 
         /* ====== ESTADO ====== */
@@ -777,7 +791,7 @@
 
             lista.forEach((arma) => {
                 const index = armas.indexOf(arma);
-                const semPreco = arma.precoNormal === null && arma.precoParceria === null && arma.precoMembro === null;
+                const semPreco = [arma.precoNormal, arma.precoParceria, arma.precoMembro, arma.precoGerente, arma.precoSublider].every(v => v === null);
                 const card = document.createElement('div');
                 card.className = 'card-arma' + (semPreco ? ' sem-preco' : '');
                 card.dataset.index = index;
@@ -796,7 +810,9 @@
                             <div class="arma-precos">
                                 ${linha('preco-normal', 'Normal', arma.precoNormal)}<br>
                                 ${linha('preco-parceria', 'Parceria', arma.precoParceria)}<br>
-                                ${linha('preco-membro', 'Membro', arma.precoMembro)}
+                                ${linha('preco-membro', 'Membro', arma.precoMembro)}<br>
+                                ${linha('preco-gerente', 'Gerente', arma.precoGerente)}<br>
+                                ${linha('preco-sublider', 'Sublíder', arma.precoSublider)}
                                 ${custoTexto ? `<br><span class="preco-custo">Custo: -${custoTexto}</span>` : ''}
                             </div>
                         </div>
@@ -810,6 +826,8 @@
                                 <option value="normal">Normal</option>
                                 <option value="parceria">Parceria</option>
                                 <option value="membro">Membro</option>
+                                <option value="gerente">Gerente</option>
+                                <option value="sublider">Sublíder</option>
                             </select>
                         </div>
                         <button class="btn-add" onclick="adicionarAoCarrinho(${index})" title="${semPreco ? 'Item sem preço definido' : 'Adicionar item'}" ${semPreco ? 'disabled' : ''}>
@@ -847,7 +865,7 @@
         function adicionarAoCarrinho(index) {
             const arma = armas[index];
 
-            if (arma.precoNormal === null && arma.precoParceria === null && arma.precoMembro === null) {
+            if ([arma.precoNormal, arma.precoParceria, arma.precoMembro, arma.precoGerente, arma.precoSublider].every(v => v === null)) {
                 mostrarToast(`${arma.nome} está sem preço definido.`, 'aviso');
                 return;
             }
@@ -863,7 +881,7 @@
             }
 
             const tipo = select.value;
-            const precoUnitario = tipo === 'normal' ? arma.precoNormal : tipo === 'parceria' ? arma.precoParceria : arma.precoMembro;
+            const precoUnitario = { normal: arma.precoNormal, parceria: arma.precoParceria, membro: arma.precoMembro, gerente: arma.precoGerente, sublider: arma.precoSublider }[tipo];
 
             if (precoUnitario === null) {
                 mostrarToast(`${arma.nome} não tem preço ${tipo} definido.`, 'aviso');
@@ -913,7 +931,7 @@
                 div.innerHTML = `
                     <div class="item-info">
                         <span class="item-nome">${escapeHTML(item.nome)}</span>
-                        <span class="item-badge ${item.tipo}">${item.tipo}</span>
+                        <span class="item-badge ${item.tipo}">${item.tipo === 'sublider' ? 'sublíder' : item.tipo}</span>
                         <span class="item-qtd">× ${item.quantidade}</span>
                     </div>
                     <span class="item-subtotal">${formatarPreco(item.subtotal)}</span>
@@ -1032,7 +1050,7 @@
             texto += `👤 Vendedor: \`${nome}\` | 🆔 ID: \`${id}\`\n`;
             texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
             itens.forEach(item => {
-                texto += `📦 **${item.nome}** × ${item.quantidade} _(${item.tipo})_ → ${formatarPreco(item.subtotal)}\n`;
+                texto += `📦 **${item.nome}** × ${item.quantidade} _(${item.tipo === 'sublider' ? 'sublíder' : item.tipo})_ → ${formatarPreco(item.subtotal)}\n`;
             });
             texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
             texto += `💵 **Total Bruto: ${formatarPreco(totalGeral)}**\n`;
