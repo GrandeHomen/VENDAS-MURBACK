@@ -118,6 +118,34 @@
 
         .campo { flex: 1; min-width: 200px; position: relative; }
 
+        .campo select {
+            width: 100%;
+            padding: 14px 18px 14px 45px;
+            border: 2px solid var(--cinza-medio);
+            border-radius: 10px;
+            background-color: #111;
+            color: var(--branco);
+            font-size: 16px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0b0b0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 18px;
+        }
+
+        .campo select:focus {
+            border-color: var(--vermelho);
+            box-shadow: 0 0 15px rgba(139,47,224,0.3);
+            outline: none;
+            background-color: #151515;
+        }
+
+        .campo select.vazio { color: #666; }
+        .campo select option { color: var(--branco); background: #111; }
+
         .campo input {
             width: 100%;
             padding: 14px 18px 14px 45px;
@@ -666,6 +694,17 @@
                 </svg>
                 <input type="text" id="idVendedor" placeholder="ID" maxlength="20" autocomplete="off">
             </div>
+            <div class="campo">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/>
+                </svg>
+                <select id="cargoVendedor" class="vazio">
+                    <option value="" disabled selected>Selecione o cargo</option>
+                    <option value="gerente">Gerente</option>
+                    <option value="sublider">Sublíder</option>
+                    <option value="lider">Líder</option>
+                </select>
+            </div>
         </section>
 
         <section class="busca-container">
@@ -715,20 +754,35 @@
 
         /* ====== TABELA DE ITENS ======
            - precoNormal / precoParceria / precoMembro: null = sem preço definido
-           - custoDinheiro: custo de fabricação em R$ (só a Heroína tem; ajuste o valor abaixo)
+           - custoDinheiro: custo de fabricação em R$ (por unidade)
+           - materiais: itens gastos na fabricação, por unidade (ex.: { ferro: 50, aluminio: 50 })
         ================================ */
         const armas = [
-            { nome: "Heroína",       icone: "💉", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 /* <- COLOQUE AQUI O CUSTO DE FABRICAÇÃO DA HEROÍNA */ },
-            { nome: "Cocaína",       icone: "❄️", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
-            { nome: "Maconha",       icone: "🌿", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
-            { nome: "Metanfetamina", icone: "🧪", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
-            { nome: "Balinha",       icone: "💊", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
-            { nome: "Cogumelo",      icone: "🍄", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 },
-            { nome: "Lança Perfume", icone: "🧴", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0 }
+            { nome: "Heroína", icone: "💉", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 200, materiais: { morfina: 2 } },
+            { nome: "Cocaína", icone: "❄️", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
+            { nome: "Maconha", icone: "🌿", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
+            { nome: "Metanfetamina", icone: "🧪", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
+            { nome: "Balinha", icone: "💊", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
+            { nome: "Cogumelo", icone: "🍄", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
+            { nome: "Lança Perfume", icone: "🧴", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
+            { nome: "Lockpick", icone: "🔓", precoNormal: 80000, precoParceria: 40000, precoMembro: null, precoGerente: null, precoSublider: null, custoDinheiro: 0, materiais: { ferro: 50, aluminio: 50 } },
+            { nome: "Masterpick", icone: "🗝️", precoNormal: 2200000, precoParceria: 1500000, precoMembro: null, precoGerente: null, precoSublider: null, custoDinheiro: 0, materiais: { ferro: 170, aluminio: 170 } },
+            { nome: "Alicate", icone: "🔧", precoNormal: 600000, precoParceria: 500000, precoMembro: null, precoGerente: null, precoSublider: null, custoDinheiro: 0, materiais: { ferro: 170, aluminio: 170 } }
         ];
 
         /* ====== ESTADO ====== */
         let carrinho = [];
+
+        /* ====== CARGOS: % da facção / % do vendedor ====== */
+        const CARGOS = {
+            gerente:  { nome: 'Gerente',  fac: 0.70, vendedor: 0.30 },
+            sublider: { nome: 'Sublíder', fac: 0.60, vendedor: 0.40 },
+            lider:    { nome: 'Líder',    fac: 0.60, vendedor: 0.40 }
+        };
+
+        function cargoAtual() {
+            return CARGOS[document.getElementById('cargoVendedor').value] || null;
+        }
 
         /* ====== CONSTANTES ====== */
         const HISTORICO_KEY = 'murback_historico';
@@ -738,6 +792,25 @@
         function formatarPreco(valor) {
             if (valor === null || valor === undefined) return '—';
             return 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        const NOMES_MATERIAIS = { ferro: 'ferro', aluminio: 'alumínio', morfina: 'morfina' };
+
+        function textoMateriais(mats) {
+            const partes = Object.entries(mats || {})
+                .filter(([, q]) => q > 0)
+                .map(([k, q]) => `${q} ${NOMES_MATERIAIS[k] || k}`);
+            return partes.join(' + ');
+        }
+
+        function somarMateriais(itens) {
+            const total = {};
+            itens.forEach(it => {
+                Object.entries(it.materiais || {}).forEach(([k, q]) => {
+                    total[k] = (total[k] || 0) + q * it.quantidade;
+                });
+            });
+            return total;
         }
 
         function escapeHTML(str) {
@@ -797,10 +870,28 @@
                 card.dataset.index = index;
                 card.style.animationDelay = `${index * 40}ms`;
 
-                const custoTexto = arma.custoDinheiro > 0 ? formatarPreco(arma.custoDinheiro) : null;
-                const linha = (cls, rotulo, v) => v !== null
-                    ? `<span class="${cls}">${rotulo}: ${formatarPreco(v)}</span>`
-                    : `<span class="sem-valor">${rotulo}: — (sem preço)</span>`;
+                const partesCusto = [];
+                if (arma.custoDinheiro > 0) partesCusto.push(formatarPreco(arma.custoDinheiro));
+                const matTxt = textoMateriais(arma.materiais);
+                if (matTxt) partesCusto.push(matTxt);
+                const custoTexto = partesCusto.length ? partesCusto.join(' + ') : null;
+
+                const tiers = [
+                    ['normal', 'preco-normal', 'Normal', arma.precoNormal],
+                    ['parceria', 'preco-parceria', 'Parceria', arma.precoParceria],
+                    ['membro', 'preco-membro', 'Membro', arma.precoMembro],
+                    ['gerente', 'preco-gerente', 'Gerente', arma.precoGerente],
+                    ['sublider', 'preco-sublider', 'Sublíder', arma.precoSublider]
+                ];
+                const linhasPreco = tiers
+                    .filter(t => t[3] !== null)
+                    .map(t => `<span class="${t[1]}">${t[2]}: ${formatarPreco(t[3])}</span>`);
+                if (custoTexto) linhasPreco.push(`<span class="preco-custo">Custo: ${custoTexto}</span>`);
+                if (!linhasPreco.length) linhasPreco.push('<span class="sem-valor">Sem preço definido</span>');
+                const opcoesTipo = tiers
+                    .filter(t => t[3] !== null)
+                    .map(t => `<option value="${t[0]}">${t[2]}</option>`)
+                    .join('');
 
                 card.innerHTML = `
                     <div class="arma-topo">
@@ -808,12 +899,7 @@
                         <div>
                             <div class="arma-nome">${escapeHTML(arma.nome)}</div>
                             <div class="arma-precos">
-                                ${linha('preco-normal', 'Normal', arma.precoNormal)}<br>
-                                ${linha('preco-parceria', 'Parceria', arma.precoParceria)}<br>
-                                ${linha('preco-membro', 'Membro', arma.precoMembro)}<br>
-                                ${linha('preco-gerente', 'Gerente', arma.precoGerente)}<br>
-                                ${linha('preco-sublider', 'Sublíder', arma.precoSublider)}
-                                ${custoTexto ? `<br><span class="preco-custo">Custo: -${custoTexto}</span>` : ''}
+                                ${linhasPreco.join('<br>')}
                             </div>
                         </div>
                     </div>
@@ -823,11 +909,7 @@
                         </div>
                         <div class="controle-tipo">
                             <select id="tipo_${index}" ${semPreco ? 'disabled' : ''}>
-                                <option value="normal">Normal</option>
-                                <option value="parceria">Parceria</option>
-                                <option value="membro">Membro</option>
-                                <option value="gerente">Gerente</option>
-                                <option value="sublider">Sublíder</option>
+                                ${opcoesTipo}
                             </select>
                         </div>
                         <button class="btn-add" onclick="adicionarAoCarrinho(${index})" title="${semPreco ? 'Item sem preço definido' : 'Adicionar item'}" ${semPreco ? 'disabled' : ''}>
@@ -898,7 +980,8 @@
                 precoUnitario: precoUnitario,
                 subtotal: subtotal,
                 custoUnitario: arma.custoDinheiro,
-                custoTotal: custoTotal
+                custoTotal: custoTotal,
+                materiais: { ...(arma.materiais || {}) }
             });
 
             input.value = 1;
@@ -975,8 +1058,14 @@
             }
 
             const lucroLiquido = totalGeral - totalCusto;
-            const valorFac = lucroLiquido * 0.7;
-            const valorVendedor = lucroLiquido * 0.3;
+            const cargo = cargoAtual();
+            const pctFac = cargo ? cargo.fac : 0.70;
+            const pctVend = cargo ? cargo.vendedor : 0.30;
+            const valorFac = lucroLiquido * pctFac;
+            const valorVendedor = lucroLiquido * pctVend;
+            const matsTotal = somarMateriais(carrinho);
+            const matsTxt = textoMateriais(matsTotal);
+            const rotCargo = cargo ? '' : ' - selecione o cargo';
 
             resumo.innerHTML = `
                 <div class="resumo-item">
@@ -991,16 +1080,20 @@
                     <span class="rotulo">Custo Fabricação</span>
                     <span class="valor custo">-${formatarPreco(totalCusto)}</span>
                 </div>` : ''}
+                ${matsTxt ? `<div class="resumo-item">
+                    <span class="rotulo">Materiais</span>
+                    <span class="valor">${matsTxt.replace(/ \+ /g, '<br>')}</span>
+                </div>` : ''}
                 <div class="resumo-item">
                     <span class="rotulo">Lucro Líquido</span>
                     <span class="valor lucro">${formatarPreco(lucroLiquido)}</span>
                 </div>
                 <div class="resumo-item">
-                    <span class="rotulo">Facção (70%)</span>
+                    <span class="rotulo">Facção (${Math.round(pctFac * 100)}%)${rotCargo}</span>
                     <span class="valor faccao">${formatarPreco(valorFac)}</span>
                 </div>
                 <div class="resumo-item">
-                    <span class="rotulo">Vendedor (30%)</span>
+                    <span class="rotulo">Vendedor (${Math.round(pctVend * 100)}%)</span>
                     <span class="valor vendedor">${formatarPreco(valorVendedor)}</span>
                 </div>
             `;
@@ -1022,6 +1115,12 @@
                 document.getElementById('idVendedor').focus();
                 return;
             }
+            const cargo = cargoAtual();
+            if (!cargo) {
+                mostrarToast('Selecione o cargo.', 'erro');
+                document.getElementById('cargoVendedor').focus();
+                return;
+            }
             if (carrinho.length === 0) {
                 mostrarToast('Adicione pelo menos um item.', 'aviso');
                 return;
@@ -1030,24 +1129,25 @@
             const totalGeral = carrinho.reduce((s, i) => s + i.subtotal, 0);
             const totalCusto = carrinho.reduce((s, i) => s + i.custoTotal, 0);
             const lucroLiquido = totalGeral - totalCusto;
-            const valorFac = lucroLiquido * 0.7;
-            const valorVendedor = lucroLiquido * 0.3;
+            const valorFac = lucroLiquido * cargo.fac;
+            const valorVendedor = lucroLiquido * cargo.vendedor;
 
-            const texto = montarTextoDiscord(nome, id, carrinho, totalGeral, totalCusto, lucroLiquido, valorFac, valorVendedor);
+            const matsTotal = somarMateriais(carrinho);
+            const texto = montarTextoDiscord(nome, id, cargo, carrinho, matsTotal, totalGeral, totalCusto, lucroLiquido, valorFac, valorVendedor);
 
             try {
                 await copiarTexto(texto);
                 mostrarToast('Resumo copiado! Cole no Discord.', 'sucesso');
-                salvarNoHistorico({ nome, id, itens: [...carrinho], totalGeral, totalCusto, lucroLiquido, data: new Date().toISOString() });
+                salvarNoHistorico({ nome, id, cargo: cargo.nome, itens: [...carrinho], totalGeral, totalCusto, lucroLiquido, data: new Date().toISOString() });
             } catch (err) {
                 console.error(err);
                 mostrarToast('Erro ao copiar.', 'erro');
             }
         }
 
-        function montarTextoDiscord(nome, id, itens, totalGeral, totalCusto, lucroLiquido, valorFac, valorVendedor) {
+        function montarTextoDiscord(nome, id, cargo, itens, matsTotal, totalGeral, totalCusto, lucroLiquido, valorFac, valorVendedor) {
             let texto = `📦 **VENDA REALIZADA** 📦\n`;
-            texto += `👤 Vendedor: \`${nome}\` | 🆔 ID: \`${id}\`\n`;
+            texto += `👤 Vendedor: \`${nome}\` | 🆔 ID: \`${id}\` | 🎖️ Cargo: \`${cargo.nome}\`\n`;
             texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
             itens.forEach(item => {
                 texto += `📦 **${item.nome}** × ${item.quantidade} _(${item.tipo === 'sublider' ? 'sublíder' : item.tipo})_ → ${formatarPreco(item.subtotal)}\n`;
@@ -1055,10 +1155,12 @@
             texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
             texto += `💵 **Total Bruto: ${formatarPreco(totalGeral)}**\n`;
             if (totalCusto > 0) texto += `🔧 Custo Fabricação: -${formatarPreco(totalCusto)}\n`;
+            const matsTxt = textoMateriais(matsTotal);
+            if (matsTxt) texto += `🧱 Materiais Gastos: ${matsTxt}\n`;
             texto += `💰 **Lucro Líquido: ${formatarPreco(lucroLiquido)}**\n`;
-            texto += `📊 **Divisão 70/30 (sobre o lucro)**\n`;
-            texto += `🏛️ Facção (70%): ${formatarPreco(valorFac)}\n`;
-            texto += `👤 Vendedor (30%): ${formatarPreco(valorVendedor)}\n`;
+            texto += `📊 **Divisão ${Math.round(cargo.fac * 100)}/${Math.round(cargo.vendedor * 100)} (sobre o lucro)**\n`;
+            texto += `🏛️ Facção (${Math.round(cargo.fac * 100)}%): ${formatarPreco(valorFac)}\n`;
+            texto += `👤 Vendedor (${Math.round(cargo.vendedor * 100)}%): ${formatarPreco(valorVendedor)}\n`;
             texto += `✅ _Venda finalizada!_`;
             return texto;
         }
@@ -1108,6 +1210,12 @@
 
         /* ====== INICIALIZAÇÃO ====== */
         document.addEventListener('DOMContentLoaded', () => {
+            const selCargo = document.getElementById('cargoVendedor');
+            selCargo.addEventListener('change', () => {
+                selCargo.classList.remove('vazio');
+                atualizarResumo();
+            });
+
             renderizarArmas();
             renderizarCarrinho();
             atualizarResumo();
