@@ -306,7 +306,6 @@
         .arma-precos .preco-sublider { color: #ff6bd6; font-weight: 600; }
         .arma-precos .preco-membro { color: var(--verde); font-weight: 600; }
         .emoji-icone { font-size: 30px; line-height: 1; }
-        .arma-precos .preco-custo { color: #ff4d6d; font-weight: 600; }
         .arma-precos .sem-valor { color: #777; font-style: italic; font-weight: 500; }
 
         .arma-controles { display: flex; align-items: center; gap: 8px; }
@@ -573,7 +572,6 @@
         }
 
         .resumo-item .valor.total { color: var(--dourado); }
-        .resumo-item .valor.custo { color: #ff4d6d; }
         .resumo-item .valor.lucro { color: var(--ciano); }
         .resumo-item .valor.faccao { color: var(--vermelho); }
         .resumo-item .valor.vendedor { color: var(--verde); }
@@ -754,17 +752,15 @@
 
         /* ====== TABELA DE ITENS ======
            - precoNormal / precoParceria / precoMembro: null = sem preço definido
-           - custoDinheiro: custo de fabricação em R$ (por unidade)
-           - materiais: itens gastos na fabricação, por unidade (ex.: { ferro: 50, aluminio: 50 })
         ================================ */
         const armas = [
-            { nome: "Heroína", icone: "💉", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 200, materiais: { morfina: 2 } },
-            { nome: "Cocaína", icone: "❄️", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
-            { nome: "Maconha", icone: "🌿", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
-            { nome: "Metanfetamina", icone: "🧪", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
-            { nome: "Balinha", icone: "💊", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
-            { nome: "Cogumelo", icone: "🍄", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} },
-            { nome: "Lança Perfume", icone: "🧴", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000, custoDinheiro: 0, materiais: {} }
+            { nome: "Heroína", icone: "💉", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000 },
+            { nome: "Cocaína", icone: "❄️", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000 },
+            { nome: "Maconha", icone: "🌿", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000 },
+            { nome: "Metanfetamina", icone: "🧪", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000 },
+            { nome: "Balinha", icone: "💊", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000 },
+            { nome: "Cogumelo", icone: "🍄", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000 },
+            { nome: "Lança Perfume", icone: "🧴", precoNormal: 5000, precoParceria: 4000, precoMembro: 2700, precoGerente: 2500, precoSublider: 2000 }
         ];
 
         /* ====== ESTADO ====== */
@@ -789,25 +785,6 @@
         function formatarPreco(valor) {
             if (valor === null || valor === undefined) return '—';
             return 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-        }
-
-        const NOMES_MATERIAIS = { ferro: 'ferro', aluminio: 'alumínio', morfina: 'morfina' };
-
-        function textoMateriais(mats) {
-            const partes = Object.entries(mats || {})
-                .filter(([, q]) => q > 0)
-                .map(([k, q]) => `${q} ${NOMES_MATERIAIS[k] || k}`);
-            return partes.join(' + ');
-        }
-
-        function somarMateriais(itens) {
-            const total = {};
-            itens.forEach(it => {
-                Object.entries(it.materiais || {}).forEach(([k, q]) => {
-                    total[k] = (total[k] || 0) + q * it.quantidade;
-                });
-            });
-            return total;
         }
 
         function escapeHTML(str) {
@@ -867,12 +844,6 @@
                 card.dataset.index = index;
                 card.style.animationDelay = `${index * 40}ms`;
 
-                const partesCusto = [];
-                if (arma.custoDinheiro > 0) partesCusto.push(formatarPreco(arma.custoDinheiro));
-                const matTxt = textoMateriais(arma.materiais);
-                if (matTxt) partesCusto.push(matTxt);
-                const custoTexto = partesCusto.length ? partesCusto.join(' + ') : null;
-
                 const tiers = [
                     ['normal', 'preco-normal', 'Normal', arma.precoNormal],
                     ['parceria', 'preco-parceria', 'Parceria', arma.precoParceria],
@@ -883,7 +854,6 @@
                 const linhasPreco = tiers
                     .filter(t => t[3] !== null)
                     .map(t => `<span class="${t[1]}">${t[2]}: ${formatarPreco(t[3])}</span>`);
-                if (custoTexto) linhasPreco.push(`<span class="preco-custo">Custo: ${custoTexto}</span>`);
                 if (!linhasPreco.length) linhasPreco.push('<span class="sem-valor">Sem preço definido</span>');
                 const opcoesTipo = tiers
                     .filter(t => t[3] !== null)
@@ -967,17 +937,13 @@
             }
 
             const subtotal = precoUnitario * qtd;
-            const custoTotal = arma.custoDinheiro * qtd;
 
             carrinho.push({
                 nome: arma.nome,
                 quantidade: qtd,
                 tipo: tipo,
                 precoUnitario: precoUnitario,
-                subtotal: subtotal,
-                custoUnitario: arma.custoDinheiro,
-                custoTotal: custoTotal,
-                materiais: { ...(arma.materiais || {}) }
+                subtotal: subtotal
             });
 
             input.value = 1;
@@ -1037,12 +1003,10 @@
         function atualizarResumo() {
             const resumo = document.getElementById('resumo');
             let totalGeral = 0;
-            let totalCusto = 0;
             let totalItens = 0;
 
             carrinho.forEach(item => {
                 totalGeral += item.subtotal;
-                totalCusto += item.custoTotal;
                 totalItens += item.quantidade;
                 
             });
@@ -1053,14 +1017,12 @@
                 return;
             }
 
-            const lucroLiquido = totalGeral - totalCusto;
+            const lucroLiquido = totalGeral;
             const cargo = cargoAtual();
             const pctFac = cargo ? cargo.fac : 0.70;
             const pctVend = cargo ? cargo.vendedor : 0.30;
             const valorFac = lucroLiquido * pctFac;
             const valorVendedor = lucroLiquido * pctVend;
-            const matsTotal = somarMateriais(carrinho);
-            const matsTxt = textoMateriais(matsTotal);
             const rotCargo = cargo ? '' : ' - selecione o cargo';
 
             resumo.innerHTML = `
@@ -1071,18 +1033,6 @@
                 <div class="resumo-item">
                     <span class="rotulo">Total Bruto</span>
                     <span class="valor total">${formatarPreco(totalGeral)}</span>
-                </div>
-                ${totalCusto > 0 ? `<div class="resumo-item">
-                    <span class="rotulo">Custo Fabricação</span>
-                    <span class="valor custo">-${formatarPreco(totalCusto)}</span>
-                </div>` : ''}
-                ${matsTxt ? `<div class="resumo-item">
-                    <span class="rotulo">Materiais</span>
-                    <span class="valor">${matsTxt.replace(/ \+ /g, '<br>')}</span>
-                </div>` : ''}
-                <div class="resumo-item">
-                    <span class="rotulo">Lucro Líquido</span>
-                    <span class="valor lucro">${formatarPreco(lucroLiquido)}</span>
                 </div>
                 <div class="resumo-item">
                     <span class="rotulo">Facção (${Math.round(pctFac * 100)}%)${rotCargo}</span>
@@ -1123,25 +1073,23 @@
             }
 
             const totalGeral = carrinho.reduce((s, i) => s + i.subtotal, 0);
-            const totalCusto = carrinho.reduce((s, i) => s + i.custoTotal, 0);
-            const lucroLiquido = totalGeral - totalCusto;
+            const lucroLiquido = totalGeral;
             const valorFac = lucroLiquido * cargo.fac;
             const valorVendedor = lucroLiquido * cargo.vendedor;
 
-            const matsTotal = somarMateriais(carrinho);
-            const texto = montarTextoDiscord(nome, id, cargo, carrinho, matsTotal, totalGeral, totalCusto, lucroLiquido, valorFac, valorVendedor);
+            const texto = montarTextoDiscord(nome, id, cargo, carrinho, totalGeral, lucroLiquido, valorFac, valorVendedor);
 
             try {
                 await copiarTexto(texto);
                 mostrarToast('Resumo copiado! Cole no Discord.', 'sucesso');
-                salvarNoHistorico({ nome, id, cargo: cargo.nome, itens: [...carrinho], totalGeral, totalCusto, lucroLiquido, data: new Date().toISOString() });
+                salvarNoHistorico({ nome, id, cargo: cargo.nome, itens: [...carrinho], totalGeral, lucroLiquido, data: new Date().toISOString() });
             } catch (err) {
                 console.error(err);
                 mostrarToast('Erro ao copiar.', 'erro');
             }
         }
 
-        function montarTextoDiscord(nome, id, cargo, itens, matsTotal, totalGeral, totalCusto, lucroLiquido, valorFac, valorVendedor) {
+        function montarTextoDiscord(nome, id, cargo, itens, totalGeral, lucroLiquido, valorFac, valorVendedor) {
             let texto = `📦 **VENDA REALIZADA** 📦\n`;
             texto += `👤 Vendedor: \`${nome}\` | 🆔 ID: \`${id}\` | 🎖️ Cargo: \`${cargo.nome}\`\n`;
             texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
@@ -1150,11 +1098,7 @@
             });
             texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
             texto += `💵 **Total Bruto: ${formatarPreco(totalGeral)}**\n`;
-            if (totalCusto > 0) texto += `🔧 Custo Fabricação: -${formatarPreco(totalCusto)}\n`;
-            const matsTxt = textoMateriais(matsTotal);
-            if (matsTxt) texto += `🧱 Materiais Gastos: ${matsTxt}\n`;
-            texto += `💰 **Lucro Líquido: ${formatarPreco(lucroLiquido)}**\n`;
-            texto += `📊 **Divisão ${Math.round(cargo.fac * 100)}/${Math.round(cargo.vendedor * 100)} (sobre o lucro)**\n`;
+            texto += `📊 **Divisão ${Math.round(cargo.fac * 100)}/${Math.round(cargo.vendedor * 100)} (sobre o total)**\n`;
             texto += `🏛️ Facção (${Math.round(cargo.fac * 100)}%): ${formatarPreco(valorFac)}\n`;
             texto += `👤 Vendedor (${Math.round(cargo.vendedor * 100)}%): ${formatarPreco(valorVendedor)}\n`;
             texto += `✅ _Venda finalizada!_`;
